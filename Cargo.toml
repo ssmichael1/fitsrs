@@ -1,0 +1,37 @@
+## fits2 workspace manifest
+
+[package]
+name = "fits2"
+version = "0.1.0"
+edition = "2021"
+description = "Flexible reader/writer for FITS (IAU) astronomy files"
+license = "MIT OR Apache-2.0"
+repository = "https://example.com/steven/fits2"
+keywords = ["astronomy", "fits", "io", "science"]
+categories = ["science", "encoding"]
+readme = "README.md"
+
+[features]
+default = []
+gzip = ["flate2"]
+memmap = ["memmap2"]
+ndarray = ["dep:ndarray"]
+strict = []
+
+[dependencies]
+byteorder = "1"
+thiserror = "1"
+
+flate2 = { version = "1", optional = true, default-features = false, features = [
+    "rust_backend",
+] }
+memmap2 = { version = "0.9", optional = true }
+ndarray = { version = "0.15", optional = true }
+
+[dev-dependencies]
+anyhow = "1"
+tempfile = "3"
+fitsio = "0.21"
+
+[package.metadata.docs.rs]
+all-features = true
